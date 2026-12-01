@@ -1,19 +1,3 @@
-Maybe we can name this game...
+This is the public repository for my submission to Github's Game Off 2026.
 
-EYE SPY? WHERE?
-
-Hehhehehehehe...
-
-===== ===== =====
-
-I am starting to realize just HOW important it is to have a consistent naming
-convention in the project. Therefore, I will initialize a new text
-file detailing ALL that needs to NOT change.
-
-...
-
-...
-
-Wait! I can just add them to the global variables instead!
-
-===== ===== =====
+It is a huge mess, despite my efforts to implement some good practices. I have learned a lot, though, and hope to not make the same mistakes again!!
