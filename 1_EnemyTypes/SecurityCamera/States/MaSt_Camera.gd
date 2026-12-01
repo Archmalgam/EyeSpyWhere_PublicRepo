@@ -1,0 +1,1 @@
+class_name MaSt_Camera extends TeSt_Enemy_State

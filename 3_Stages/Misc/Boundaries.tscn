@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dvx87m2qp5e1f"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_id2vh"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_id2vh"]
+
+[node name="Boundaries" type="StaticBody2D" unique_id=1203372791]
+collision_layer = 4
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_id2vh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2031952465]
+shape = SubResource("WorldBoundaryShape2D_id2vh")

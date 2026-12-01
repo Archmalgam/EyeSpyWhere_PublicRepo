@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CameraEnemy_Stats" format=3 uid="uid://dmxpnegmluflj"]
+
+[ext_resource type="Script" uid="uid://cwcvbh4rbfsg" path="res://1_EnemyTypes/SecurityCamera/Variations/CameraEnemy_Stats.gd" id="1_ji4op"]
+
+[resource]
+script = ExtResource("1_ji4op")
+SlowdownSpeed = 2.0
+metadata/_custom_type_script = "uid://cwcvbh4rbfsg"

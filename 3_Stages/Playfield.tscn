@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://djs4k4q3p1fme"]
+
+[ext_resource type="Script" uid="uid://dubv6t4tjxdya" path="res://3_Stages/Playfield.gd" id="1_7j2fj"]
+[ext_resource type="PackedScene" uid="uid://be4b627ep3o7u" path="res://0_PlayerCharacter/Player.tscn" id="2_53rl3"]
+[ext_resource type="PackedScene" uid="uid://0ksumaaashey" path="res://2_HackermanInterface/BasicWindow/BasicWindow.tscn" id="2_dgu24"]
+[ext_resource type="PackedScene" uid="uid://dvx87m2qp5e1f" path="res://3_Stages/Misc/Boundaries.tscn" id="2_q0ltm"]
+[ext_resource type="PackedScene" uid="uid://dpnxju1um3fbr" path="res://1_EnemyTypes/SecurityCamera/Camera_Fish.tscn" id="3_kyagc"]
+[ext_resource type="Resource" uid="uid://dykte7buf4oo8" path="res://1_EnemyTypes/SecurityCamera/Variations/Timed/Speed_I.tres" id="4_h1na4"]
+[ext_resource type="Resource" uid="uid://cyk6feaecomb1" path="res://1_EnemyTypes/SecurityCamera/Variations/Timed/Speed_II.tres" id="5_6wpnp"]
+[ext_resource type="PackedScene" uid="uid://dex4dtbqaevhc" path="res://2_HackermanInterface/TutorialWindow/TutorialWindow.tscn" id="5_mnf4v"]
+[ext_resource type="Resource" uid="uid://0mdfvdov1ipm" path="res://1_EnemyTypes/SecurityCamera/Variations/Timed/Speed_III.tres" id="6_q0ltm"]
+[ext_resource type="PackedScene" path="res://Zzz_Misc_DELETELATER/Timer/Timer.tscn" id="7_6wpnp"]
+[ext_resource type="PackedScene" uid="uid://dng26p31jdmjr" path="res://2_HackermanInterface/0_HUDElement/Background/Background.tscn" id="9_0hsoc"]
+[ext_resource type="AudioStream" uid="uid://4d8c8h4ywi1a" path="res://8_ExternalResources/Music/freesound_community-experimental-sequencer-music-58859.mp3" id="10_hcq4u"]
+[ext_resource type="Shader" uid="uid://cw4ydl813vq2l" path="res://3_Stages/GridMoveTemplate.gdshader" id="10_hnepd"]
+[ext_resource type="Texture2D" uid="uid://cay0hkyid0lqo" path="res://3_Stages/GridPotentialRepeat.png" id="11_0hsoc"]
+[ext_resource type="AudioStream" uid="uid://do8hnylcdxv0n" path="res://8_ExternalResources/Music/freesound_community-sci-fi-music-loop-01-57623.mp3" id="11_5e6m0"]
+[ext_resource type="AudioStream" uid="uid://cnv31wthn1bwv" path="res://8_ExternalResources/Music/h-beats-sci-fi-zone-effect-331548.mp3" id="12_veeoo"]
+[ext_resource type="AudioStream" uid="uid://dkmfu8uhb7ne5" path="res://8_ExternalResources/Music/noahbroah-alien-ambush-blasting-bugs-474600.mp3" id="13_sofif"]
+[ext_resource type="PackedScene" uid="uid://1wd0v123jqp5" path="res://2_HackermanInterface/0_HUDElement/EndScreen_Support/ResultsScreen.tscn" id="13_vttuq"]
+[ext_resource type="AudioStream" uid="uid://womcim8gp2ia" path="res://8_ExternalResources/Music/prettysleepy-synthesizer-music-by-prettysleepy-art-14226.mp3" id="14_iae74"]
+[ext_resource type="PackedScene" uid="uid://bnclcivouaqog" path="res://2_HackermanInterface/TimerBackground/Timer.tscn" id="15_6cckh"]
+
+[sub_resource type="Environment" id="Environment_q0ltm"]
+background_mode = 1
+background_color = Color(0.3529412, 0.50980395, 0.3529412, 1)
+background_energy_multiplier = 0.5
+sky_custom_fov = 116.7
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0.078431375, 0, 1)
+fog_density = 1.0
+fog_depth_begin = 100.0
+fog_depth_end = 1500.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vttuq"]
+render_priority = 0
+shader = ExtResource("10_hnepd")
+shader_parameter/GridTexture = ExtResource("11_0hsoc")
+shader_parameter/ScrollSpeed = 0.2
+shader_parameter/UVScale = Vector2(5, 5)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0hsoc"]
+lightmap_size_hint = Vector2i(6002, 5002)
+size = Vector2(2400, 2000)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mnf4v"]
+render_priority = 0
+shader = ExtResource("10_hnepd")
+shader_parameter/GridTexture = ExtResource("11_0hsoc")
+shader_parameter/ScrollSpeed = -0.2
+shader_parameter/UVScale = Vector2(20, 20)
+
+[node name="Playfield" type="Node3D" unique_id=2101087993 node_paths=PackedStringArray("PlayerArsenal", "HackermanScreen", "EnemiesGroup", "FinalResultSupportScreen", "DynamicBackground", "TimedModeTimer", "SpawnQueue", "CurrentExistingTimerNode", "TimeAliveCounter", "SpawnFailsafe", "Tut_1", "Tut_2", "Tut_3", "Tut_4", "Tut_5", "Tut_6", "Tut_7", "TutorialTrickleTimer", "EndOfDamagedTimer", "MusicPlayer")]
+script = ExtResource("1_7j2fj")
+PlayerArsenal = NodePath("CharacterArsenal")
+HackermanScreen = NodePath("HackermanScreen")
+EnemiesGroup = NodePath("3DEnemies")
+FinalResultSupportScreen = NodePath("ResultsScreen")
+DynamicBackground = NodePath("HackermanScreen/Background")
+Boundary2D = ExtResource("2_q0ltm")
+Window_Basic = ExtResource("2_dgu24")
+Enemy_Camera = ExtResource("3_kyagc")
+TutorialWindow = ExtResource("5_mnf4v")
+SpeedUp1 = ExtResource("4_h1na4")
+SpeedUp2 = ExtResource("5_6wpnp")
+SpeedUp3 = ExtResource("6_q0ltm")
+TimedModeTimer = NodePath("TimedModeTimer")
+TimerNode = ExtResource("7_6wpnp")
+SpawnQueue = NodePath("SpawnQueue")
+CurrentExistingTimerNode = NodePath("Timer")
+TimeAliveCounter = NodePath("RecordTimeAlive")
+SpawnFailsafe = NodePath("SpwnNonCapFailsafe")
+Tut_1 = NodePath("HackermanScreen/Tut_1")
+Tut_2 = NodePath("HackermanScreen/Tut_2")
+Tut_3 = NodePath("HackermanScreen/Tut_3")
+Tut_4 = NodePath("HackermanScreen/Tut_4")
+Tut_5 = NodePath("HackermanScreen/Tut_5")
+Tut_6 = NodePath("HackermanScreen/Tut_6")
+Tut_7 = NodePath("HackermanScreen/Tut_7")
+TutorialTrickleTimer = NodePath("TutorialTrickleTimer")
+EndOfDamagedTimer = NodePath("EndOfDamagedTimer")
+Music1 = ExtResource("10_hcq4u")
+Music2 = ExtResource("11_5e6m0")
+Music3 = ExtResource("12_veeoo")
+Music4 = ExtResource("13_sofif")
+Music5 = ExtResource("14_iae74")
+MusicPlayer = NodePath("AudioStreamPlayer")
+MaxEnemies = 3
+
+[node name="HackermanScreen" type="Node2D" parent="." unique_id=472086144]
+
+[node name="Background" parent="HackermanScreen" unique_id=1953004674 node_paths=PackedStringArray("PlayerToLink") instance=ExtResource("9_0hsoc")]
+position = Vector2(-8.999999, 2.0000007)
+PlayerToLink = NodePath("../../CharacterArsenal")
+
+[node name="HackermannInterface" type="Camera2D" parent="HackermanScreen" unique_id=566347370]
+position = Vector2(800, 450)
+
+[node name="Tut_1" parent="HackermanScreen" unique_id=213878022 instance=ExtResource("5_mnf4v")]
+position = Vector2(298, 703)
+InitInstruction = "PressShift"
+
+[node name="Tut_2" parent="HackermanScreen" unique_id=1191034208 instance=ExtResource("5_mnf4v")]
+visible = false
+position = Vector2(282, 331)
+InitInstruction = "DragWindow"
+
+[node name="Tut_3" parent="HackermanScreen" unique_id=983895855 instance=ExtResource("5_mnf4v")]
+visible = false
+position = Vector2(298, 251)
+InitInstruction = "ReorganizeWindows"
+
+[node name="Tut_4" parent="HackermanScreen" unique_id=955617833 instance=ExtResource("5_mnf4v")]
+visible = false
+position = Vector2(815, 195)
+InitInstruction = "ShiftToBody"
+
+[node name="Tut_5" parent="HackermanScreen" unique_id=1331202650 instance=ExtResource("5_mnf4v")]
+visible = false
+position = Vector2(1332, 283)
+InitInstruction = "SteerBody"
+
+[node name="Tut_6" parent="HackermanScreen" unique_id=2013556221 instance=ExtResource("5_mnf4v")]
+visible = false
+position = Vector2(1291, 631)
+InitInstruction = "AimBody_Autoaim"
+
+[node name="Tut_7" parent="HackermanScreen" unique_id=694485136 instance=ExtResource("5_mnf4v")]
+visible = false
+position = Vector2(835, 702)
+InitInstruction = "AimBody_HitOrMiss"
+
+[node name="CharacterArsenal" parent="." unique_id=1162417237 instance=ExtResource("2_53rl3")]
+
+[node name="3DEnemies" type="Node3D" parent="." unique_id=1854288271]
+
+[node name="SpawnQueue" type="Node" parent="." unique_id=205436077]
+
+[node name="MiscField" type="Node" parent="." unique_id=158912253]
+
+[node name="TimedModeTimer" type="Timer" parent="." unique_id=1114856081]
+wait_time = 120.0
+one_shot = true
+
+[node name="WorldAesthetics" type="Node3D" parent="." unique_id=1315463106]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="WorldAesthetics" unique_id=1576005585]
+environment = SubResource("Environment_q0ltm")
+
+[node name="Floor" type="MeshInstance3D" parent="WorldAesthetics" unique_id=1317349193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -140, 0)
+material_override = SubResource("ShaderMaterial_vttuq")
+mesh = SubResource("PlaneMesh_0hsoc")
+
+[node name="Roof" type="MeshInstance3D" parent="WorldAesthetics" unique_id=859977550]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 140, 0)
+material_override = SubResource("ShaderMaterial_mnf4v")
+mesh = SubResource("PlaneMesh_0hsoc")
+
+[node name="RecordTimeAlive" type="Timer" parent="." unique_id=1455269970]
+
+[node name="ResultsScreen" parent="." unique_id=248195296 instance=ExtResource("13_vttuq")]
+visible = false
+offset_left = -301.0
+offset_top = 6.0
+offset_right = -301.0
+offset_bottom = 6.0
+
+[node name="SpwnNonCapFailsafe" type="Timer" parent="." unique_id=1513859453]
+wait_time = 4.0
+
+[node name="TutorialTrickleTimer" type="Timer" parent="." unique_id=1174332830]
+wait_time = 0.3
+
+[node name="EndOfDamagedTimer" type="Timer" parent="." unique_id=984093170]
+wait_time = 3.0
+one_shot = true
+
+[node name="Timer" parent="." unique_id=272234115 instance=ExtResource("15_6cckh")]
+visible = false
+position = Vector2(1343, 766)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1276281169]
+
+[connection signal="child_exiting_tree" from="HackermanScreen" to="." method="CheckForTutorialWindowsOnly"]
+[connection signal="timeout" from="TimedModeTimer" to="." method="EndOfTimedMode"]
+[connection signal="timeout" from="RecordTimeAlive" to="." method="RecordTimeAlivePopoff"]
+[connection signal="timeout" from="SpwnNonCapFailsafe" to="." method="FailureToSpawnToCapFailsafe"]
+[connection signal="timeout" from="TutorialTrickleTimer" to="." method="PlayNextTutorialPhase"]
+[connection signal="timeout" from="EndOfDamagedTimer" to="." method="EndOfDamagedTimeout"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="MusicFinishedPlaying"]

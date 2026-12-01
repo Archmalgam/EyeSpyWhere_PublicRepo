@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dng26p31jdmjr"]
+
+[ext_resource type="Animation" uid="uid://dmx8crsvhu6hp" path="res://2_HackermanInterface/0_HUDElement/Background/Idle.tres" id="1_ecwd2"]
+[ext_resource type="Script" uid="uid://dcadu7bg6jnnc" path="res://2_HackermanInterface/0_HUDElement/Background/BackgroundArsenal.gd" id="1_sb3e2"]
+[ext_resource type="Script" uid="uid://dc2ktgkkp2sdu" path="res://2_HackermanInterface/0_HUDElement/Background/ProgressBarBackground.gd" id="2_xpoc5"]
+
+[sub_resource type="Gradient" id="Gradient_xnfgj"]
+offsets = PackedFloat32Array(0, 0.02, 0.04, 0.06, 1)
+colors = PackedColorArray(0, 0.5019608, 0, 1, 0, 0.5019608, 0, 1, 0, 1, 0, 1, 0, 0.5019608, 0, 1, 0, 0.5019608, 0, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 50
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sb3e2"]
+gradient = SubResource("Gradient_xnfgj")
+
+[sub_resource type="Animation" id="Animation_xpoc5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureProgressBar:texture_under:gradient:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0.02, 0.04, 0.06, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureProgressBar:texture_progress:gradient:offsets")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0.02, 0.04, 0.06, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xpoc5"]
+_data = {
+&"BackgroundProgressBarAnimationIdle": ExtResource("1_ecwd2"),
+&"RESET": SubResource("Animation_xpoc5")
+}
+
+[sub_resource type="Animation" id="Animation_2t4ii"]
+resource_name = "Damaged"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../TextureProgressBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.5882353, 1, 1), Color(1, 1, 0.6392157, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_28h3i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../TextureProgressBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ktjfr"]
+_data = {
+&"Damaged": SubResource("Animation_2t4ii"),
+&"RESET": SubResource("Animation_28h3i")
+}
+
+[node name="Background" type="Node2D" unique_id=1953004674 node_paths=PackedStringArray("ProgressBarBackground", "AnimationsSet", "DamagedTint")]
+rotation = 1.5707964
+scale = Vector2(5.5, 5)
+script = ExtResource("1_sb3e2")
+ProgressBarBackground = NodePath("TextureProgressBar")
+AnimationsSet = NodePath("AnimationPlayer")
+DamagedTint = NodePath("DamagedTint")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1333021113]
+offset_left = -13.621151
+offset_top = -327.6
+offset_right = 176.6041
+offset_bottom = 4.2135925
+step = 0.001
+value = 65.075
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture1D_sb3e2")
+texture_progress = SubResource("GradientTexture1D_sb3e2")
+tint_under = Color(0.49850065, 0.49850065, 0.49850065, 1)
+script = ExtResource("2_xpoc5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1268177393]
+libraries/ = SubResource("AnimationLibrary_xpoc5")
+
+[node name="DamagedTint" type="AnimationPlayer" parent="." unique_id=860987587]
+root_node = NodePath("../AnimationPlayer")
+libraries/ = SubResource("AnimationLibrary_ktjfr")

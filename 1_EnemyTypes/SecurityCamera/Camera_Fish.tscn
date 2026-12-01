@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dpnxju1um3fbr"]
+
+[ext_resource type="Script" uid="uid://dc5dbdcukqjwy" path="res://1_EnemyTypes/SecurityCamera/CameraArsenal.gd" id="1_kwvhd"]
+[ext_resource type="Script" uid="uid://4y7khsr705ih" path="res://1_EnemyTypes/SecurityCamera/Camera.gd" id="2_vlpdx"]
+[ext_resource type="Resource" uid="uid://dmxpnegmluflj" path="res://1_EnemyTypes/SecurityCamera/Variations/Basic.tres" id="3_lux5k"]
+[ext_resource type="Script" uid="uid://ca8i8qfcc4fue" path="res://9_TechnicalTemplates/StateMachines/StateMachine.gd" id="4_82ibs"]
+[ext_resource type="Texture2D" uid="uid://y5bqolh0pssj" path="res://1_EnemyTypes/SecurityCamera/EnemySprite.png" id="4_lux5k"]
+[ext_resource type="Script" uid="uid://mgdt8gfma5f1" path="res://1_EnemyTypes/SecurityCamera/States/Swimming.gd" id="5_i572c"]
+[ext_resource type="Script" uid="uid://cj64pxpse7ctw" path="res://1_EnemyTypes/SecurityCamera/States/Disappear.gd" id="6_kwo5b"]
+[ext_resource type="Script" uid="uid://ceup6hb2860h0" path="res://1_EnemyTypes/SecurityCamera/States/AwaitWindow.gd" id="7_kwo5b"]
+[ext_resource type="Script" uid="uid://cgmfl1lkuuswp" path="res://1_EnemyTypes/SecurityCamera/States/Inert.gd" id="8_o2scl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5oa1a"]
+atlas = ExtResource("4_lux5k")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nntd"]
+atlas = ExtResource("4_lux5k")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pllfk"]
+atlas = ExtResource("4_lux5k")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkag0"]
+atlas = ExtResource("4_lux5k")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bprxs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5oa1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nntd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pllfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkag0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lux5k"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6okf7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lux5k"]
+albedo_color = Color(0, 0.4, 0.78431374, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5oa1a"]
+material = SubResource("StandardMaterial3D_lux5k")
+radius = 0.25
+height = 0.5
+radial_segments = 16
+rings = 8
+
+[sub_resource type="Curve" id="Curve_82ibs"]
+_data = [Vector2(0.034653462, 1), 0.0, 0.0, 0, 0, Vector2(0.64521456, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="CameraArsenal" type="Node3D" unique_id=1954736917 node_paths=PackedStringArray("EnemyBody", "InsertionPoint")]
+script = ExtResource("1_kwvhd")
+EnemyBody = NodePath("CameraBody")
+InsertionPoint = NodePath("CameraBody/InsertionPoint")
+Stats = ExtResource("3_lux5k")
+
+[node name="CameraBody" type="RigidBody3D" parent="." unique_id=316431429 node_paths=PackedStringArray("InsertionPoint", "StateMachine", "DeathParticles", "CamerasBodyVisual", "AltInitState") groups=["EnemyGroup"]]
+collision_layer = 4
+collision_mask = 2
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("2_vlpdx")
+InsertionPoint = NodePath("InsertionPoint")
+StateMachine = NodePath("../Node")
+DeathParticles = NodePath("DeathParticles")
+CamerasBodyVisual = NodePath("CameraPNGBody")
+AltInitState = NodePath("../Node/Inert")
+
+[node name="CameraPNGBody" type="AnimatedSprite3D" parent="CameraBody" unique_id=252992588]
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_bprxs")
+frame_progress = 0.35106117
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraBody" unique_id=610317091]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.365, 0, -0.371)
+shape = SubResource("BoxShape3D_lux5k")
+
+[node name="InsertionPoint" type="Marker3D" parent="CameraBody" unique_id=978816894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.94045925)
+
+[node name="SlowdownDetection" type="Area3D" parent="CameraBody" unique_id=482608212]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraBody/SlowdownDetection" unique_id=1113099454]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+shape = SubResource("SphereShape3D_6okf7")
+
+[node name="DeathParticles" type="CPUParticles3D" parent="CameraBody" unique_id=1868465761]
+emitting = false
+amount = 45
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_5oa1a")
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+scale_amount_curve = SubResource("Curve_82ibs")
+
+[node name="Node" type="Node" parent="." unique_id=475586599 node_paths=PackedStringArray("InitState")]
+script = ExtResource("4_82ibs")
+InitState = NodePath("Swimming")
+
+[node name="Swimming" type="Node" parent="Node" unique_id=1497650386 node_paths=PackedStringArray("DisappearState")]
+script = ExtResource("5_i572c")
+DisappearState = NodePath("../Disappear")
+
+[node name="Disappear" type="Node" parent="Node" unique_id=2015776929]
+script = ExtResource("6_kwo5b")
+
+[node name="AwaitWindow" type="Node" parent="Node" unique_id=538385164 node_paths=PackedStringArray("DeathState", "SwimmingState")]
+script = ExtResource("7_kwo5b")
+DeathState = NodePath("../Disappear")
+SwimmingState = NodePath("../Swimming")
+
+[node name="Inert" type="Node" parent="Node" unique_id=536221316 node_paths=PackedStringArray("DisappearingState")]
+script = ExtResource("8_o2scl")
+DisappearingState = NodePath("../Disappear")
+
+[connection signal="body_entered" from="CameraBody" to="CameraBody" method="OnCollisionWithPlayer"]
+[connection signal="body_entered" from="CameraBody/SlowdownDetection" to="CameraBody" method="BodyEntersSlowdownArea"]
+[connection signal="body_exited" from="CameraBody/SlowdownDetection" to="CameraBody" method="BodyExitsSlowdownArea"]

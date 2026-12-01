@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://djs4k4q3p1fme"]
+
+[ext_resource type="Script" uid="uid://dubv6t4tjxdya" path="res://Stages/DemoStage2Script.gd" id="1_frk13"]
+[ext_resource type="PackedScene" uid="uid://be4b627ep3o7u" path="res://PlayerCharacter/Player.tscn" id="1_udo7b"]
+[ext_resource type="PackedScene" uid="uid://dpnxju1um3fbr" path="res://EnemyTypes/SecurityCamera/CameraEnemy1.tscn" id="2_v4ura"]
+
+[node name="DemoStage2WithEnemies" type="Node3D" unique_id=1536890948 node_paths=PackedStringArray("PlayerArsenal")]
+script = ExtResource("1_frk13")
+PlayerArsenal = NodePath("CharacterArsenal")
+
+[node name="CharacterArsenal" parent="." unique_id=1162417237 instance=ExtResource("1_udo7b")]
+
+[node name="CameraEnemy1" parent="." unique_id=1954736917 instance=ExtResource("2_v4ura")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.706751, -2.3841858e-07, 7.0392966)
+
+[node name="CameraEnemy2" parent="." unique_id=1027258521 instance=ExtResource("2_v4ura")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.613869, -10.783043, 1.0573516)
+
+[node name="CameraEnemy3" parent="." unique_id=1740065000 instance=ExtResource("2_v4ura")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.498763, 0, -12.815758)
+
+[node name="CameraEnemy4" parent="." unique_id=1751999443 instance=ExtResource("2_v4ura")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.739649, 4.6766205, -17.598875)
+
+[node name="CameraEnemy5" parent="." unique_id=1050163522 instance=ExtResource("2_v4ura")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3209705, 0, 20.882975)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1897804665]

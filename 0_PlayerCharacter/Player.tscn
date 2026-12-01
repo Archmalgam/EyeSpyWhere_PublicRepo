@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://be4b627ep3o7u"]
+
+[ext_resource type="Script" uid="uid://cpnicul5ghyp2" path="res://0_PlayerCharacter/PlayerArsenal.gd" id="1_0c82k"]
+[ext_resource type="Script" uid="uid://pjhdd7vfj33l" path="res://0_PlayerCharacter/CharacterBody.gd" id="1_8kkqi"]
+[ext_resource type="ArrayMesh" path="res://Zzz_Misc_DELETELATER/MainTurret.obj" id="1_i5uoa"]
+[ext_resource type="AudioStream" uid="uid://1ib1ovp4anbv" path="res://8_ExternalResources/Audio/yarzur_ofc-sfx18-glitch-338377.mp3" id="3_440ju"]
+[ext_resource type="Texture2D" uid="uid://b5egdcsjsmx0x" path="res://0_PlayerCharacter/MainPlayerSpriteSheet.png" id="3_orvki"]
+[ext_resource type="Script" uid="uid://0pg67edeacfb" path="res://0_PlayerCharacter/LaserArsenal.gd" id="4_cr1j3"]
+[ext_resource type="AudioStream" uid="uid://d0h660mfcs5v6" path="res://8_ExternalResources/Audio/universfield-arcade-shot-152053.mp3" id="4_eumyw"]
+[ext_resource type="Script" uid="uid://ca8i8qfcc4fue" path="res://9_TechnicalTemplates/StateMachines/StateMachine.gd" id="4_o31uf"]
+[ext_resource type="Script" uid="uid://bn1kdq7bs0tbi" path="res://0_PlayerCharacter/0_PlayerStates/Initialising.gd" id="4_oj4i0"]
+[ext_resource type="AudioStream" uid="uid://dmmym6e6d85ib" path="res://8_ExternalResources/Audio/universfield-error-notification-010-206498.mp3" id="5_e6r4j"]
+[ext_resource type="Script" uid="uid://d6ll5t0cevy0" path="res://0_PlayerCharacter/0_PlayerStates/Operational.gd" id="7_1fve8"]
+[ext_resource type="Script" uid="uid://d3p4rbn08r6pl" path="res://0_PlayerCharacter/0_PlayerStates/Death.gd" id="8_cr1j3"]
+[ext_resource type="Script" uid="uid://doefxchtwt5l" path="res://0_PlayerCharacter/0_PlayerStates/Damaged.gd" id="9_1fve8"]
+[ext_resource type="Script" uid="uid://ucuxmq8qtrpa" path="res://0_PlayerCharacter/1_LaserStates/ComboTime.gd" id="11_cutyl"]
+[ext_resource type="Script" uid="uid://djwn3v2j7s5lq" path="res://0_PlayerCharacter/1_LaserStates/Ready.gd" id="12_wntfd"]
+[ext_resource type="Script" uid="uid://bvb4ebbh3cmmg" path="res://0_PlayerCharacter/1_LaserStates/Reloading.gd" id="13_jnaee"]
+[ext_resource type="Script" uid="uid://tei8t2mb5mmr" path="res://0_PlayerCharacter/1_LaserStates/Init.gd" id="14_wntfd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_440ju"]
+atlas = ExtResource("3_orvki")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vwxa"]
+atlas = ExtResource("3_orvki")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eumyw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_440ju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vwxa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8kkqi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6r4j"]
+shading_mode = 0
+albedo_color = Color(0.78431374, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oj4i0"]
+material = SubResource("StandardMaterial3D_e6r4j")
+size = Vector3(6, 6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cutyl"]
+size = Vector3(0.9, 300, 0.9)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pv6gs"]
+points = PackedVector3Array(0, 0, 100, 160, 160, -100, 160, -160, -100, -160, 160, -100, -160, -160, -100)
+
+[node name="CharacterBody_Arsenal" type="Node3D" unique_id=1162417237 node_paths=PackedStringArray("PlayerBody")]
+script = ExtResource("1_0c82k")
+PlayerBody = NodePath("PlayerBody")
+
+[node name="PlayerBody" type="CharacterBody3D" parent="." unique_id=1183123839 node_paths=PackedStringArray("LaserRaycastMasterNode", "PlayerStateMachine", "LaserStateMachine", "AudioPlayer") groups=["PlayerGroup"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_8kkqi")
+LaserRaycastMasterNode = NodePath("Laser_Arsenal")
+PlayerStateMachine = NodePath("../PlayerStateMachine")
+LaserStateMachine = NodePath("../LaserStateMachine")
+DamagedSound = ExtResource("3_440ju")
+ShootVFX = ExtResource("4_eumyw")
+ReloadVFX = ExtResource("5_e6r4j")
+AudioPlayer = NodePath("AudioStreamPlayer2D")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="PlayerBody" unique_id=1522166625]
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_eumyw")
+frame_progress = 0.85967755
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerBody" unique_id=714450413]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+mesh = ExtResource("1_i5uoa")
+
+[node name="InsertionPoint" type="Marker3D" parent="PlayerBody" unique_id=723783349]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBody" unique_id=89765189]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_8kkqi")
+debug_color = Color(0.7953758, 1.2995303e-06, 0.42647228, 0.41960785)
+
+[node name="Laser_Arsenal" type="Node3D" parent="PlayerBody" unique_id=55034933 node_paths=PackedStringArray("Raycast", "RaycastedMesh", "AimAssist", "AimAssist_WideAOE")]
+script = ExtResource("4_cr1j3")
+Raycast = NodePath("DamagingLaser")
+RaycastedMesh = NodePath("Laser")
+AimAssist = NodePath("LockOnAim")
+AimAssist_WideAOE = NodePath("Autoaim_WideAOE")
+
+[node name="DamagingLaser" type="RayCast3D" parent="PlayerBody/Laser_Arsenal" unique_id=511415661]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.5)
+enabled = false
+target_position = Vector3(0, -300, 0)
+collision_mask = 4
+debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="Laser" type="MeshInstance3D" parent="PlayerBody/Laser_Arsenal" unique_id=404755748]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 300, 0, 0, -150)
+mesh = SubResource("BoxMesh_oj4i0")
+
+[node name="LockOnAim" type="ShapeCast3D" parent="PlayerBody/Laser_Arsenal" unique_id=1143529362]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("BoxShape3D_cutyl")
+target_position = Vector3(0, -151.5, 0)
+collision_mask = 4
+
+[node name="Autoaim_WideAOE" type="ShapeCast3D" parent="PlayerBody/Laser_Arsenal" unique_id=2020881535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100.5)
+shape = SubResource("ConvexPolygonShape3D_pv6gs")
+target_position = Vector3(0, 0, 0)
+collision_mask = 4
+debug_shape_custom_color = Color(0, 1, 0, 1)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="PlayerBody" unique_id=430094282]
+
+[node name="PlayerStateMachine" type="Node" parent="." unique_id=977367149 node_paths=PackedStringArray("InitState")]
+script = ExtResource("4_o31uf")
+InitState = NodePath("Init")
+
+[node name="Init" type="Node" parent="PlayerStateMachine" unique_id=1006830441 node_paths=PackedStringArray("OperationalState")]
+script = ExtResource("4_oj4i0")
+OperationalState = NodePath("../Operational")
+
+[node name="Operational" type="Node" parent="PlayerStateMachine" unique_id=899581030 node_paths=PackedStringArray("DamagedState")]
+script = ExtResource("7_1fve8")
+DamagedState = NodePath("../Damaged")
+
+[node name="Damaged" type="Node" parent="PlayerStateMachine" unique_id=1731208307 node_paths=PackedStringArray("OperationalState", "DeathState", "TimeToDetermineEndOfInvulnerability")]
+script = ExtResource("9_1fve8")
+OperationalState = NodePath("../Operational")
+DeathState = NodePath("../Death")
+TimeToDetermineEndOfInvulnerability = NodePath("DamagedTime")
+
+[node name="DamagedTime" type="Timer" parent="PlayerStateMachine/Damaged" unique_id=13929027]
+wait_time = 2.0
+one_shot = true
+
+[node name="Death" type="Node" parent="PlayerStateMachine" unique_id=1600332583]
+script = ExtResource("8_cr1j3")
+
+[node name="LaserStateMachine" type="Node" parent="." unique_id=1062656822 node_paths=PackedStringArray("InitState")]
+script = ExtResource("4_o31uf")
+InitState = NodePath("Init")
+
+[node name="ComboTime" type="Node" parent="LaserStateMachine" unique_id=2106211861 node_paths=PackedStringArray("ComboTimer", "ReloadingState")]
+script = ExtResource("11_cutyl")
+ComboTimer = NodePath("Timer")
+ReloadingState = NodePath("../Reloading")
+
+[node name="Timer" type="Timer" parent="LaserStateMachine/ComboTime" unique_id=130824890]
+wait_time = 3.0
+one_shot = true
+
+[node name="Reloading" type="Node" parent="LaserStateMachine" unique_id=1204836219 node_paths=PackedStringArray("ReadyState", "TimeToReload")]
+script = ExtResource("13_jnaee")
+ReadyState = NodePath("../Ready")
+TimeToReload = NodePath("ReloadTime")
+
+[node name="ReloadTime" type="Timer" parent="LaserStateMachine/Reloading" unique_id=1682918772]
+wait_time = 1.5
+one_shot = true
+
+[node name="Ready" type="Node" parent="LaserStateMachine" unique_id=1754197965 node_paths=PackedStringArray("ReloadingState", "ComboState")]
+script = ExtResource("12_wntfd")
+ReloadingState = NodePath("../Reloading")
+ComboState = NodePath("../ComboTime")
+
+[node name="Init" type="Node" parent="LaserStateMachine" unique_id=1584302846 node_paths=PackedStringArray("ReadyState")]
+script = ExtResource("14_wntfd")
+ReadyState = NodePath("../Ready")
+
+[connection signal="timeout" from="PlayerStateMachine/Damaged/DamagedTime" to="PlayerStateMachine/Damaged" method="DamagedTimeEnd"]
+[connection signal="timeout" from="LaserStateMachine/ComboTime/Timer" to="LaserStateMachine/ComboTime" method="ComboTimeUp"]
+[connection signal="timeout" from="LaserStateMachine/Reloading/ReloadTime" to="LaserStateMachine/Reloading" method="ReloadFinished"]

@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://0ksumaaashey"]
+
+[ext_resource type="Script" uid="uid://bln6kh4gmn4hq" path="res://2_HackermanInterface/BasicWindow/BasicWindowArsenal.gd" id="1_0p0mn"]
+[ext_resource type="Script" uid="uid://dbgukw5nd7t5n" path="res://2_HackermanInterface/BasicWindow/BasicWindow.gd" id="1_rnr4w"]
+[ext_resource type="ArrayMesh" path="res://Zzz_Misc_DELETELATER/TestDiamond1.obj" id="2_85o0o"]
+[ext_resource type="AudioStream" uid="uid://c3axwwmgedrrs" path="res://8_ExternalResources/Audio/soundshelfstudio-sci-fi-system-blip-525671.mp3" id="3_ko07u"]
+[ext_resource type="Texture2D" uid="uid://drlkpsua6hfq7" path="res://2_HackermanInterface/BasicWindow/WindowDud.png" id="3_oamxy"]
+[ext_resource type="AudioStream" uid="uid://cipisan63lxbj" path="res://8_ExternalResources/Audio/universfield-system-notification-02-352442.mp3" id="4_ilhg7"]
+[ext_resource type="Script" uid="uid://ca8i8qfcc4fue" path="res://9_TechnicalTemplates/StateMachines/StateMachine.gd" id="5_47gso"]
+[ext_resource type="Texture2D" uid="uid://bj2x7hv2ltnyi" path="res://2_HackermanInterface/BasicWindow/CroppedIndicator.png" id="5_nig8y"]
+[ext_resource type="Animation" uid="uid://dit0i4ohbl7wc" path="res://2_HackermanInterface/BasicWindow/FirstAutoaimedIndicator.anim" id="5_o748x"]
+[ext_resource type="Script" uid="uid://dlb5u5wxlrqyj" path="res://2_HackermanInterface/BasicWindow/States/SpawningIn.gd" id="6_r1r5x"]
+[ext_resource type="Script" uid="uid://dhnorbwlmsbuo" path="res://2_HackermanInterface/BasicWindow/States/Displaying.gd" id="7_1rrx7"]
+[ext_resource type="Script" uid="uid://y47keykd2knd" path="res://2_HackermanInterface/BasicWindow/States/Despawning.gd" id="8_aw2ka"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nig8y"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0p0mn"]
+viewport_path = NodePath("WindowBody/CameraHolder")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dlk70"]
+size = Vector2(510, 323)
+
+[sub_resource type="Animation" id="Animation_o748x"]
+resource_name = "BeingAutoaimed"
+length = 0.85
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface/Borders:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.425, 0.85),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_oamxy"]
+resource_name = "BeingTargeted"
+length = 0.4
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface/Borders:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(0.78431374, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1rrx7"]
+resource_name = "Despawning"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.75, 0.85, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, 0.025), Vector2(0.05, 0.5), Vector2(0.05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Interface/Screen:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_r1r5x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Interface/Screen:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Interface/Borders:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.9713924, 0.9713924, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("IndicatorPath/UpperStart:progress")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [252.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("IndicatorPath/RightStart:progress")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [668.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("IndicatorPath/LowerStart:progress")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1084.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("IndicatorPath/LeftStart:progress")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1497.0]
+}
+
+[sub_resource type="Animation" id="Animation_q4ujg"]
+resource_name = "SpawnIn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 1e-05), Vector2(0.5, 0.55), Vector2(0.5, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Interface/Screen:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1rrx7"]
+_data = {
+&"BeingAutoaimed": SubResource("Animation_o748x"),
+&"BeingTargeted": SubResource("Animation_oamxy"),
+&"Despawning": SubResource("Animation_1rrx7"),
+&"FirstAutoaimedIndicator": ExtResource("5_o748x"),
+&"RESET": SubResource("Animation_r1r5x"),
+&"SpawnIn": SubResource("Animation_q4ujg")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1r5x"]
+size = Vector2(506, 34)
+
+[sub_resource type="Curve2D" id="Curve2D_o748x"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -252, -161, 0, 0, 0, 0, 255, -161, 0, 0, 0, 0, 255, 161, 0, 0, 0, 0, -252, 161, 0, 0, 0, 0, -252, -161, 0, 0, 0, 0, 255, -161)
+}
+point_count = 6
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1f6i0"]
+_data = {
+&"FirstAutoaimedIndicator": ExtResource("5_o748x")
+}
+
+[node name="BasicWindow_Arsenal" type="Node2D" unique_id=213878022 node_paths=PackedStringArray("WindowBody", "WindowAnimations", "ArrowAnimations")]
+material = SubResource("ShaderMaterial_nig8y")
+script = ExtResource("1_0p0mn")
+WindowBody = NodePath("WindowBody")
+WindowAnimations = NodePath("WindowBody/Animations")
+ArrowAnimations = NodePath("WindowBody/ArrowAnimations")
+
+[node name="WindowBody" type="AnimatableBody2D" parent="." unique_id=1547527211 node_paths=PackedStringArray("EnemyPOV", "StateMachine", "FirstInAOEIndicator", "AudioStreamDevice")]
+collision_mask = 0
+input_pickable = true
+script = ExtResource("1_rnr4w")
+EnemyPOV = NodePath("CameraHolder/View")
+StateMachine = NodePath("../StateMachine")
+FirstInAOEIndicator = NodePath("IndicatorPath")
+EntrySound = ExtResource("3_ko07u")
+EndSound = ExtResource("4_ilhg7")
+AudioStreamDevice = NodePath("AudioStreamPlayer")
+
+[node name="Interface" type="Node2D" parent="WindowBody" unique_id=2105255876]
+scale = Vector2(0.5, 0.5)
+
+[node name="Borders" type="Sprite2D" parent="WindowBody/Interface" unique_id=865506255]
+modulate = Color(1, 0.9713924, 0.9713924, 1)
+position = Vector2(2.9999466, 4.5120716e-05)
+scale = Vector2(1.9804685, 2.0125003)
+texture = ExtResource("3_oamxy")
+
+[node name="Screen" type="Sprite2D" parent="WindowBody/Interface" unique_id=498713924]
+position = Vector2(0, 32)
+texture = SubResource("ViewportTexture_0p0mn")
+
+[node name="CameraHolder" type="SubViewport" parent="WindowBody" unique_id=1775784310]
+handle_input_locally = false
+size = Vector2i(958, 538)
+render_target_update_mode = 4
+
+[node name="View" type="Camera3D" parent="WindowBody/CameraHolder" unique_id=1475373835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1134405)
+keep_aspect = 0
+current = true
+
+[node name="WindowCollision" type="CollisionShape2D" parent="WindowBody" unique_id=702224041]
+position = Vector2(1, -1.4999962)
+shape = SubResource("RectangleShape2D_dlk70")
+
+[node name="DemoMesh" type="MeshInstance3D" parent="WindowBody" unique_id=1211796439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.525488)
+visible = false
+mesh = ExtResource("2_85o0o")
+
+[node name="Animations" type="AnimationPlayer" parent="WindowBody" unique_id=1503765933]
+libraries/ = SubResource("AnimationLibrary_1rrx7")
+
+[node name="GrabArea" type="Area2D" parent="WindowBody" unique_id=745222171]
+
+[node name="GrabAreaShape" type="CollisionShape2D" parent="WindowBody/GrabArea" unique_id=645581593]
+position = Vector2(0, -145)
+shape = SubResource("RectangleShape2D_r1r5x")
+debug_color = Color(0, 1, 0.2784314, 0.41960785)
+
+[node name="IndicatorPath" type="Path2D" parent="WindowBody" unique_id=637995209]
+curve = SubResource("Curve2D_o748x")
+
+[node name="UpperStart" type="PathFollow2D" parent="WindowBody/IndicatorPath" unique_id=1932959295]
+position = Vector2(-7.92249e-06, -161)
+progress = 252.0
+
+[node name="CroppedIndicator" type="Sprite2D" parent="WindowBody/IndicatorPath/UpperStart" unique_id=1771523132]
+texture = ExtResource("5_nig8y")
+
+[node name="RightStart" type="PathFollow2D" parent="WindowBody/IndicatorPath" unique_id=747253767]
+position = Vector2(255, 6.1035156e-05)
+rotation = 1.5707964
+progress = 668.0
+
+[node name="CroppedIndicator" type="Sprite2D" parent="WindowBody/IndicatorPath/RightStart" unique_id=625626523]
+texture = ExtResource("5_nig8y")
+
+[node name="LowerStart" type="PathFollow2D" parent="WindowBody/IndicatorPath" unique_id=1732028871]
+position = Vector2(0.0002523893, 161)
+rotation = 3.1415927
+progress = 1084.0
+
+[node name="CroppedIndicator" type="Sprite2D" parent="WindowBody/IndicatorPath/LowerStart" unique_id=1694205050]
+texture = ExtResource("5_nig8y")
+
+[node name="LeftStart" type="PathFollow2D" parent="WindowBody/IndicatorPath" unique_id=1267127228]
+position = Vector2(-252, 0.0004881624)
+rotation = -1.5707964
+progress = 1497.0
+
+[node name="CroppedIndicator" type="Sprite2D" parent="WindowBody/IndicatorPath/LeftStart" unique_id=1034647137]
+texture = ExtResource("5_nig8y")
+
+[node name="ArrowAnimations" type="AnimationPlayer" parent="WindowBody" unique_id=24329539]
+libraries/ = SubResource("AnimationLibrary_1f6i0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="WindowBody" unique_id=2121317716]
+
+[node name="StateMachine" type="Node" parent="." unique_id=1058855537 node_paths=PackedStringArray("InitState")]
+script = ExtResource("5_47gso")
+InitState = NodePath("SpawningIn")
+
+[node name="SpawningIn" type="Node" parent="StateMachine" unique_id=1157629830 node_paths=PackedStringArray("DisplayingState")]
+script = ExtResource("6_r1r5x")
+DisplayingState = NodePath("../Displaying")
+DelayBeforeInitatingAttack = 1.0
+AnimationName = "SpawnIn"
+
+[node name="Displaying" type="Node" parent="StateMachine" unique_id=2114068451 node_paths=PackedStringArray("DespawningState")]
+script = ExtResource("7_1rrx7")
+DespawningState = NodePath("../Despawning")
+AnimationName = "RESET"
+
+[node name="Despawning" type="Node" parent="StateMachine" unique_id=1437609595]
+script = ExtResource("8_aw2ka")
+AnimationName = "Despawning"
+
+[connection signal="mouse_entered" from="WindowBody" to="WindowBody" method="MouseEnteredWindowBody"]
+[connection signal="mouse_exited" from="WindowBody" to="WindowBody" method="MouseExitedWindowBody"]
+[connection signal="mouse_entered" from="WindowBody/GrabArea" to="WindowBody" method="MouseEnteredGrab"]
+[connection signal="mouse_exited" from="WindowBody/GrabArea" to="WindowBody" method="MouseExitedGrab"]

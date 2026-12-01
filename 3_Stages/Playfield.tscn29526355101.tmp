@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://djs4k4q3p1fme"]
+
+[ext_resource type="Script" uid="uid://dubv6t4tjxdya" path="res://3_Stages/Playfield.gd" id="1_7j2fj"]
+[ext_resource type="PackedScene" uid="uid://be4b627ep3o7u" path="res://0_PlayerCharacter/Player.tscn" id="2_53rl3"]
+[ext_resource type="PackedScene" uid="uid://0ksumaaashey" path="res://2_HackermanInterface/BasicWindow/BasicWindow.tscn" id="2_dgu24"]
+[ext_resource type="PackedScene" uid="uid://dvx87m2qp5e1f" path="res://3_Stages/Misc/Boundaries.tscn" id="2_q0ltm"]
+[ext_resource type="PackedScene" uid="uid://dpnxju1um3fbr" path="res://1_EnemyTypes/SecurityCamera/Camera_Fish.tscn" id="3_kyagc"]
+[ext_resource type="Resource" uid="uid://dykte7buf4oo8" path="res://1_EnemyTypes/SecurityCamera/Variations/Timed/Speed_I.tres" id="4_h1na4"]
+[ext_resource type="Resource" uid="uid://cyk6feaecomb1" path="res://1_EnemyTypes/SecurityCamera/Variations/Timed/Speed_II.tres" id="5_6wpnp"]
+[ext_resource type="Resource" uid="uid://0mdfvdov1ipm" path="res://1_EnemyTypes/SecurityCamera/Variations/Timed/Speed_III.tres" id="6_q0ltm"]
+[ext_resource type="PackedScene" uid="uid://bsun3kwoig8fo" path="res://2_HackermanInterface/Timer/Timer.tscn" id="7_6wpnp"]
+
+[node name="Playfield" type="Node3D" unique_id=2101087993 node_paths=PackedStringArray("PlayerArsenal", "HackermanScreen", "EnemiesGroup", "TimedModeTimer", "SpawnQueue")]
+script = ExtResource("1_7j2fj")
+PlayerArsenal = NodePath("CharacterArsenal")
+HackermanScreen = NodePath("HackermanScreen")
+EnemiesGroup = NodePath("3DEnemies")
+Boundary2D = ExtResource("2_q0ltm")
+Window_Basic = ExtResource("2_dgu24")
+Enemy_Camera = ExtResource("3_kyagc")
+SpeedUp1 = ExtResource("4_h1na4")
+SpeedUp2 = ExtResource("5_6wpnp")
+SpeedUp3 = ExtResource("6_q0ltm")
+TimedModeTimer = NodePath("TimedModeTimer")
+TimerNode = ExtResource("7_6wpnp")
+SpawnQueue = NodePath("SpawnQueue")
+MaxEnemies = 3
+
+[node name="HackermanScreen" type="Node2D" parent="." unique_id=472086144]
+
+[node name="HackermannInterface" type="Camera2D" parent="HackermanScreen" unique_id=566347370]
+position = Vector2(800, 450)
+
+[node name="CharacterArsenal" parent="." unique_id=1162417237 instance=ExtResource("2_53rl3")]
+
+[node name="3DEnemies" type="Node3D" parent="." unique_id=1854288271]
+
+[node name="SpawnQueue" type="Node" parent="." unique_id=205436077]
+
+[node name="MiscField" type="Node" parent="." unique_id=158912253]
+
+[node name="TimedModeTimer" type="Timer" parent="." unique_id=1114856081]
+wait_time = 120.0
+
+[connection signal="timeout" from="TimedModeTimer" to="." method="EndOfTimedMode"]

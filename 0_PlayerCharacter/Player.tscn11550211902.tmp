@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://be4b627ep3o7u"]
+
+[ext_resource type="Script" uid="uid://cpnicul5ghyp2" path="res://PlayerCharacter/PlayerArsenal.gd" id="1_0c82k"]
+[ext_resource type="Script" uid="uid://pjhdd7vfj33l" path="res://PlayerCharacter/CharacterBody.gd" id="1_8kkqi"]
+[ext_resource type="ArrayMesh" uid="uid://18mct6l46bcv" path="res://PlayerCharacter/MainTurret.obj" id="1_i5uoa"]
+[ext_resource type="Script" uid="uid://1mvw234k47ju" path="res://PlayerCharacter/DamagingLaser.gd" id="4_oj4i0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8kkqi"]
+
+[node name="CharacterBody_Arsenal" type="Node3D" unique_id=1162417237 node_paths=PackedStringArray("PlayerBody")]
+script = ExtResource("1_0c82k")
+PlayerBody = NodePath("PlayerBody")
+
+[node name="PlayerBody" type="CharacterBody3D" parent="." unique_id=1183123839 node_paths=PackedStringArray("DamagingLaser")]
+script = ExtResource("1_8kkqi")
+DamagingLaser = NodePath("DamagingLaser")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="PlayerBody" unique_id=714450413]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("1_i5uoa")
+
+[node name="InsertionPoint" type="Marker3D" parent="PlayerBody" unique_id=723783349]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBody" unique_id=89765189]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_8kkqi")
+debug_color = Color(0.7953758, 1.2995303e-06, 0.42647228, 0.41960785)
+
+[node name="DamagingLaser" type="RayCast3D" parent="PlayerBody" unique_id=511415661]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -1.5)
+enabled = false
+target_position = Vector3(0, -100, 0)
+debug_shape_custom_color = Color(1, 1, 1, 1)
+script = ExtResource("4_oj4i0")

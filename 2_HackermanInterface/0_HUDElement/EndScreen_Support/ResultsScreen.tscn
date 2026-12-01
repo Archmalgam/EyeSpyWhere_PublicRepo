@@ -1,0 +1,238 @@
+[gd_scene format=3 uid="uid://1wd0v123jqp5"]
+
+[ext_resource type="Script" uid="uid://c7hg81e6roi8w" path="res://2_HackermanInterface/0_HUDElement/EndScreen_Support/ResultsScreenLogic.gd" id="1_l7bxr"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_6l8vl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t6gdl"]
+texture = SubResource("CanvasTexture_6l8vl")
+modulate_color = Color(1, 1, 1, 0.18431373)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_lnuvo"]
+color = Color(1, 1, 1, 1)
+grow_begin = 70.0
+grow_end = 70.0
+thickness = 4
+vertical = true
+
+[node name="ResultsScreen" type="Control" unique_id=248195296 node_paths=PackedStringArray("TimeSurvived", "EnemiesKilled", "HitsTaken")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -309.0
+offset_top = 10.0
+offset_right = -309.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("1_l7bxr")
+TimeSurvived = NodePath("Panel/VBoxContainer/MarginContainer3/HBoxContainer/HBoxContainer/MarginContainer3/TimeAlive")
+EnemiesKilled = NodePath("Panel/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/MarginContainer3/EnemiesKilled")
+HitsTaken = NodePath("Panel/VBoxContainer/MarginContainer2/HBoxContainer/HBoxContainer/MarginContainer3/HitsTaken")
+
+[node name="Panel" type="Panel" parent="." unique_id=1838305262]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -365.0
+offset_top = -351.5
+offset_right = 365.0
+offset_bottom = 351.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_t6gdl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=561280588]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -364.0
+offset_top = -297.0
+offset_right = 364.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer" unique_id=2026175940]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer/MarginContainer" unique_id=553976416]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/MarginContainer" unique_id=212326186]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2007642587]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=684581281]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/MarginContainer2" unique_id=2002379958]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Enemies
+Eliminated"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=27278407]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_lnuvo")
+
+[node name="MarginContainer3" type="MarginContainer" parent="Panel/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1159930674]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+
+[node name="EnemiesKilled" type="Label" parent="Panel/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer/MarginContainer3" unique_id=1824801774]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="Panel/VBoxContainer" unique_id=927531921]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer/MarginContainer3" unique_id=227954816]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/MarginContainer3" unique_id=1303932357]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/MarginContainer3/HBoxContainer" unique_id=542896702]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel/VBoxContainer/MarginContainer3/HBoxContainer/HBoxContainer" unique_id=1609372915]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/MarginContainer3/HBoxContainer/HBoxContainer/MarginContainer2" unique_id=449603638]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Actual
+Time Survived"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer/MarginContainer3/HBoxContainer/HBoxContainer" unique_id=966944394]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_lnuvo")
+
+[node name="MarginContainer3" type="MarginContainer" parent="Panel/VBoxContainer/MarginContainer3/HBoxContainer/HBoxContainer" unique_id=1949395760]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+
+[node name="TimeAlive" type="Label" parent="Panel/VBoxContainer/MarginContainer3/HBoxContainer/HBoxContainer/MarginContainer3" unique_id=842028578]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "2:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel/VBoxContainer" unique_id=1396573520]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="Panel/VBoxContainer/MarginContainer2" unique_id=1928524022]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/MarginContainer2" unique_id=1629884860]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=176984064]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel/VBoxContainer/MarginContainer2/HBoxContainer/HBoxContainer" unique_id=498614505]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/MarginContainer2/HBoxContainer/HBoxContainer/MarginContainer2" unique_id=167792920]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Hits
+Taken"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer/MarginContainer2/HBoxContainer/HBoxContainer" unique_id=424272069]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_lnuvo")
+
+[node name="MarginContainer3" type="MarginContainer" parent="Panel/VBoxContainer/MarginContainer2/HBoxContainer/HBoxContainer" unique_id=444730266]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+
+[node name="HitsTaken" type="Label" parent="Panel/VBoxContainer/MarginContainer2/HBoxContainer/HBoxContainer/MarginContainer3" unique_id=438067382]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1

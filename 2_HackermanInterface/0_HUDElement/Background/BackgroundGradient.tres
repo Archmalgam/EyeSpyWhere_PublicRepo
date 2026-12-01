@@ -1,0 +1,10 @@
+[gd_resource type="GradientTexture1D" format=3 uid="uid://ctmyc802x66kh"]
+
+[sub_resource type="Gradient" id="Gradient_xnfgj"]
+offsets = PackedFloat32Array(0, 0.02, 0.04, 0.06, 1)
+colors = PackedColorArray(0, 0.5019608, 0, 1, 0, 0.5019608, 0, 1, 0, 1, 0, 1, 0, 0.5019608, 0, 1, 0, 0.5019608, 0, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 50
+
+[resource]
+gradient = SubResource("Gradient_xnfgj")

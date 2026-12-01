@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bnclcivouaqog"]
+
+[ext_resource type="Script" uid="uid://crfupieqb7s0l" path="res://2_HackermanInterface/TimerBackground/TimerArsenal.gd" id="1_w5xnh"]
+[ext_resource type="Texture2D" uid="uid://bp36joxe1kmt6" path="res://2_HackermanInterface/TimerBackground/TimePill.png" id="3_ykp4d"]
+[ext_resource type="FontFile" uid="uid://dser7qnfqxrwh" path="res://8_ExternalResources/Fonts/digital-7/digital-7.ttf" id="4_byrbp"]
+
+[node name="Timer" type="Node2D" unique_id=272234115 node_paths=PackedStringArray("BigClockText", "SmallClockText")]
+script = ExtResource("1_w5xnh")
+BigClockText = NodePath("BigClock")
+SmallClockText = NodePath("SmallClock")
+
+[node name="TimeBox" type="Sprite2D" parent="." unique_id=1582601918]
+modulate = Color(1, 1, 1, 0.3137255)
+position = Vector2(3.8146973e-06, 0.500003)
+scale = Vector2(1, 0.844)
+texture = ExtResource("3_ykp4d")
+
+[node name="BigClock" type="Label" parent="." unique_id=764824860]
+modulate = Color(1, 1, 1, 0.54901963)
+offset_left = -174.0
+offset_top = -57.0
+offset_right = -79.0
+offset_bottom = -13.0
+scale = Vector2(2.740996, 2.489443)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_byrbp")
+theme_override_font_sizes/font_size = 60
+text = "0:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SmallClock" type="Label" parent="." unique_id=672159789]
+modulate = Color(0.06666667, 0.53333336, 0, 0.54901963)
+offset_left = 97.0
+offset_top = 13.000001
+offset_right = 125.0
+offset_bottom = 36.0
+scale = Vector2(2.740996, 2.489443)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_byrbp")
+theme_override_font_sizes/font_size = 30
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,30 @@
+[gd_resource type="Animation" format=3 uid="uid://dmx8crsvhu6hp"]
+
+[resource]
+resource_name = "BackgroundProgressBarAnimationIdle"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureProgressBar:texture_under:gradient:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 7.5, 9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0.02, 0.04, 0.06, 1), PackedFloat32Array(0, 0.02, 0.24, 0.26, 1), PackedFloat32Array(0, 0.74, 0.96, 0.98, 1), PackedFloat32Array(0, 0.94, 0.96, 0.98, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureProgressBar:texture_progress:gradient:offsets")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 7.5, 9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0.02, 0.04, 0.06, 1), PackedFloat32Array(0, 0.02, 0.24, 0.26, 1), PackedFloat32Array(0, 0.74, 0.96, 0.98, 1), PackedFloat32Array(0, 0.94, 0.96, 0.98, 1)]
+}

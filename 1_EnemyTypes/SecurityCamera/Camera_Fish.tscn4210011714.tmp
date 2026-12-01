@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dpnxju1um3fbr"]
+
+[ext_resource type="Script" uid="uid://dc5dbdcukqjwy" path="res://EnemyTypes/SecurityCamera/CameraArsenal.gd" id="1_kwvhd"]
+[ext_resource type="Script" uid="uid://4y7khsr705ih" path="res://EnemyTypes/SecurityCamera/Camera.gd" id="2_vlpdx"]
+[ext_resource type="ArrayMesh" uid="uid://dbtn1ny3na65" path="res://EnemyTypes/SecurityCamera/Camera_Fish.obj" id="3_kwo5b"]
+[ext_resource type="Script" uid="uid://ca8i8qfcc4fue" path="res://TechnicalTemplates/StateMachines/StateMachine.gd" id="4_82ibs"]
+[ext_resource type="Script" uid="uid://mgdt8gfma5f1" path="res://EnemyTypes/SecurityCamera/States/Swimming.gd" id="5_i572c"]
+[ext_resource type="Script" uid="uid://cj64pxpse7ctw" path="res://EnemyTypes/SecurityCamera/States/Disappear.gd" id="6_kwo5b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_udhls"]
+size = Vector3(7.425291, 2.0223289, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6okf7"]
+
+[node name="CameraArsenal" type="Node3D" unique_id=1954736917 node_paths=PackedStringArray("EnemyBody", "InsertionPoint")]
+script = ExtResource("1_kwvhd")
+EnemyBody = NodePath("CameraBody")
+InsertionPoint = NodePath("CameraBody/InsertionPoint")
+
+[node name="CameraBody" type="RigidBody3D" parent="." unique_id=316431429 node_paths=PackedStringArray("InsertionPoint", "StateMachine") groups=["EnemyGroup"]]
+script = ExtResource("2_vlpdx")
+InsertionPoint = NodePath("InsertionPoint")
+StateMachine = NodePath("../Node")
+
+[node name="CameraMesh" type="MeshInstance3D" parent="CameraBody" unique_id=684874355]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+layers = 2
+mesh = ExtResource("3_kwo5b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraBody" unique_id=610317091]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.365, 0, -0.371)
+shape = SubResource("BoxShape3D_udhls")
+
+[node name="InsertionPoint" type="Marker3D" parent="CameraBody" unique_id=978816894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.553071)
+
+[node name="SlowdownDetection" type="Area3D" parent="CameraBody" unique_id=482608212]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraBody/SlowdownDetection" unique_id=1113099454]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+shape = SubResource("SphereShape3D_6okf7")
+
+[node name="Node" type="Node" parent="." unique_id=475586599 node_paths=PackedStringArray("InitState")]
+script = ExtResource("4_82ibs")
+InitState = NodePath("Swimming")
+
+[node name="Swimming" type="Node" parent="Node" unique_id=1497650386 node_paths=PackedStringArray("DisappearState")]
+script = ExtResource("5_i572c")
+DisappearState = NodePath("../Disappear")
+
+[node name="Disappear" type="Node" parent="Node" unique_id=2015776929]
+script = ExtResource("6_kwo5b")
+
+[connection signal="body_entered" from="CameraBody" to="CameraBody" method="OnCollisionWithPlayer"]
+[connection signal="body_entered" from="CameraBody/SlowdownDetection" to="CameraBody" method="BodyEntersSlowdownArea"]
+[connection signal="body_exited" from="CameraBody/SlowdownDetection" to="CameraBody" method="BodyExitsSlowdownArea"]

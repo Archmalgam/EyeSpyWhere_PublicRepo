@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://djs4k4q3p1fme"]
+
+[ext_resource type="Script" uid="uid://dubv6t4tjxdya" path="res://3_Stages/Playfield.gd" id="1_7j2fj"]
+[ext_resource type="PackedScene" uid="uid://be4b627ep3o7u" path="res://0_PlayerCharacter/Player.tscn" id="2_53rl3"]
+
+[node name="Playfield" type="Node3D" unique_id=2101087993 node_paths=PackedStringArray("PlayerArsenal", "HackermanScreen")]
+script = ExtResource("1_7j2fj")
+PlayerArsenal = NodePath("CharacterArsenal")
+HackermanScreen = NodePath("HackermanScreen")
+MaxEnemies = 3
+
+[node name="HackermanScreen" type="Node2D" parent="." unique_id=472086144]
+
+[node name="HackermannInterface" type="Camera2D" parent="HackermanScreen" unique_id=566347370]
+position = Vector2(960, 540)
+
+[node name="CharacterArsenal" parent="." unique_id=1162417237 instance=ExtResource("2_53rl3")]
